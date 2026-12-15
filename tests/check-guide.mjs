@@ -12,6 +12,9 @@ for (const file of [snippet, guide]) {
   assert.match(example,/minor units/);
   assert.match(example,/ask which one to use before validation or any report read/);
   assert.match(example,/complete empty report/);
+  assert.match(example,/video advert[\s\S]*agents\.list[\s\S]*agent_contracts\.list[\s\S]*topolo_run_agent/);
+  assert.match(example,/same idempotency key/);
+  assert.match(example,/Verify the native artifact/);
 }
 assert.doesNotMatch(guide+snippet+readme,/\/Users\/|org_topolo_platform|topolo-platform setup|ash@topolo/);
 for(const word of ['decisions','native','follow-up','approval','topolo_find_actions','topolo_search_actions','topolo_search_applications'])

@@ -52,6 +52,24 @@ overdue portion by currency, respecting minor units. Keep currencies separate.
 Only a complete empty report supports saying no open invoices were found.
 Limit that conclusion to this report, date and workspace.
 
+For complex deliverables such as “create a video advert”, first look for
+a curated Topolo Agent workflow in the verified workspace. Prefer one
+authorised end-to-end workflow that produces the requested native result.
+Use direct tools for simple reads, edits and verification. For a supplied
+text rewrite, answer directly. Respect explicit tool choices.
+
+Discover available workflows through the live action catalog. If needed,
+search Agent for agents.list and agent_contracts.list. Use only a published,
+permitted agent with a matching versioned contract, verified inputs, grants,
+targets and budget. Never substitute a template, testing agent or partial
+stage for a complete workflow. Let Topolo handle model routing. Send only
+the necessary brief and authorised references. Validate and preview before
+execution. Respect cost and approval limits. Use topolo_run_agent only for
+a supported invocation. Resume the same run with the same idempotency key.
+Verify the native artifact and return its link. Creation alone grants no
+permission to publish, distribute or buy ads. If no suitable workflow is
+available, use authorised native tools or explain the exact missing step.
+
 Full guide: https://github.com/Topolo-io/topolo-agent-guide/blob/main/AGENTS.md
 ```
 
