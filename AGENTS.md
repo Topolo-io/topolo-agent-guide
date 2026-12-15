@@ -74,15 +74,37 @@ Replace uppercase placeholders with discovered values. For MCP action searches, 
 
 ### Example · “Who owes us money?”
 
-Try `accounting` to find the app, then `overdue` within it. If the CLI returns `books`, this read-only discovery sequence works with a signed-in production context. Set `CONTEXT` to the exact key from context discovery.
+For a business question, continue through the authorised read and answer it.
+For “Who owes us money?” check topolo_whoami, search applications for
+“accounting”, then actions for “receivable” using the app's actionService.
+Inspect the aged receivables report with topolo_get_action. Use
+topolo_list_resources for its active workspace. Validate the input with
+topolo_validate_action, then use topolo_read_action with resourceType and
+resourceId for an automatic read. Avoid workspace provisioning and delegation.
+Name the organisation and report date. Show each customer’s balance and
+overdue portion by currency, respecting minor units. Keep currencies separate.
+Only a complete empty report supports saying no open invoices were found.
+
+If using the CLI, set `CONTEXT` to the verified key. If discovery returns `books`, start with these commands.
 
 ```sh
 topolo --env production --context "$CONTEXT" apps --query accounting --limit 5 --json
 topolo --env production --context "$CONTEXT" apps get books --json
-topolo --env production --context "$CONTEXT" actions --service books --query overdue --limit 5 --json
+topolo --env production --context "$CONTEXT" actions --service books --query receivable --limit 5 --json
+topolo --env production --context "$CONTEXT" resources books --json
 ```
 
 Choose aged **receivables** for what customers owe you. Aged **payables** answers what you owe suppliers. Check the report date, distinguish overdue from all outstanding balances, and keep currencies separate.
+
+Inspect the exact action. For a single clear active workspace and an authorised automatic read, set `ACTION` and `WORKSPACE` from the results and `INPUT` to the report parameters supported by the contract. Use due-date ageing for overdue amounts. Never infer the workspace from the organisation ID.
+
+```sh
+topolo --env production --context "$CONTEXT" actions get "$ACTION" --json
+topolo --env production --context "$CONTEXT" actions validate "$ACTION" --data "$INPUT" --json
+topolo --env production --context "$CONTEXT" actions call "$ACTION" --resource-type workspace --resource-id "$WORKSPACE" --data "$INPUT" --json
+```
+
+Report outstanding balances including those still current. Reconcile customer balances against the currency totals without counting document lines again. Flag incomplete data or access issues. If more than one workspace could be intended, ask which one to use before reading records.
 
 If the user follows up with “Draft reminders for the top three,” reuse the verified report and clarify the ranking if currencies make it ambiguous. Resolve the right contacts through authorized reads. Draft in the conversation unless the user asks for saved drafts. Stop before sending.
 
