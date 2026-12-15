@@ -16,8 +16,10 @@ fully answered by supplied material, answer directly.
 
 For a business question, continue through the authorised read and answer it.
 For “Who owes us money?” check topolo_whoami, search applications for
-“accounting”, then actions for “receivable” using the app's actionService.
-Inspect the aged receivables report with topolo_get_action. Use
+“accounting”, then use topolo_search_actions with the app's actionService
+and query “reports.aged_receivables.get”. If unavailable try “what customers
+still owe”. Inspect the returned report with topolo_get_action. Never use
+an invoice export or dashboard as a substitute. Use
 topolo_list_resources before reading balances. If several workspaces could
 match, STOP and ask which one to use before validation or any report read.
 Never read each workspace to decide. For one clear active workspace, validate
@@ -41,8 +43,10 @@ permitted agent with a matching versioned contract, verified inputs, grants,
 targets and budget. Never substitute a template, testing agent or partial
 stage for a complete workflow. Let Topolo handle model routing. Send only
 the necessary brief and authorised references. Validate and preview before
-execution. Respect cost and approval limits. Use topolo_run_agent only for
-a supported invocation. Resume the same run with the same idempotency key.
+execution. Respect cost and approval limits. For topolo_run_agent set the
+outer resourceType and resourceId to the verified Agent workspace. Put the
+destination only in invocation.targetResources. Stop on a contract mismatch.
+Resume the same run with the same idempotency key. Never retry a refusal.
 Verify the native artifact and return its link. Creation alone grants no
 permission to publish, distribute or buy ads. If no suitable workflow is
 available, use authorised native tools or explain the exact missing step.
