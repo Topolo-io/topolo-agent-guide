@@ -63,3 +63,7 @@ A plugin can supply operating skills, and MCP can send instructions during conne
 The plain Markdown link follows the latest version on `main`. A local copy stays at the version you copied. For reviewed or reproducible setups, use a commit permalink, review changes, and update deliberately. Keep your team’s approval rules, organization details, and private configuration in your own project.
 
 When reporting a discovery problem, share a fictional example prompt, the expected behavior, and the tool or CLI version. Leave out tokens, account identifiers, private records, and raw logs.
+
+## Check for drift
+
+Run `node tests/check-guide.mjs` for the standalone content checks. Maintainers can also supply the CLI, MCP and plugin source directories in that order to verify tool names, command registration and the shared include against a coordinated release. No connection or credential is required.
