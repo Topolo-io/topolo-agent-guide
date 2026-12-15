@@ -37,6 +37,17 @@ writes before retrying. Never carry approvals across accounts. A question or
 draft alone grants no permission to save, send, publish or spend. For tasks
 fully answered by supplied material, answer directly.
 
+For a business question, continue through the authorised read and answer it.
+For “Who owes us money?” check topolo_whoami, search applications for
+“accounting”, then actions for “receivable” using the app's actionService.
+Inspect the aged receivables report with topolo_get_action. Use
+topolo_list_resources for its active workspace. Validate the input with
+topolo_validate_action, then use topolo_read_action with resourceType and
+resourceId for an automatic read. Avoid workspace provisioning and delegation.
+Name the organisation and report date. Show each customer’s balance and
+overdue portion by currency, respecting minor units. Keep currencies separate.
+Only a complete empty report supports saying no open invoices were found.
+
 Full guide: https://github.com/Topolo-io/topolo-agent-guide/blob/main/AGENTS.md
 ```
 

@@ -6,6 +6,12 @@ const guide = readFileSync(new URL('../AGENTS.md',import.meta.url),'utf8');
 const snippet = readFileSync(new URL('../INCLUDE.md',import.meta.url),'utf8');
 const readme = readFileSync(new URL('../README.md',import.meta.url),'utf8');
 assert.ok(readme.includes(snippet));
+for (const file of [snippet, guide]) {
+  const example = file.slice(file.indexOf('For a business question'));
+  assert.match(example,/Who owes us money\?[\s\S]+topolo_whoami[\s\S]+receivable[\s\S]+topolo_get_action[\s\S]+topolo_list_resources[\s\S]+topolo_validate_action[\s\S]+topolo_read_action/);
+  assert.match(example,/minor units/);
+  assert.match(example,/complete empty report/);
+}
 assert.doesNotMatch(guide+snippet+readme,/\/Users\/|org_topolo_platform|topolo-platform setup|ash@topolo/);
 for(const word of ['decisions','native','follow-up','approval','topolo_find_actions','topolo_search_actions','topolo_search_applications'])
   for(const file of [guide,snippet]) assert.ok(file.toLowerCase().includes(word),word);
