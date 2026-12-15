@@ -18,9 +18,13 @@ For a business question, continue through the authorised read and answer it.
 For “Who owes us money?” check topolo_whoami, search applications for
 “accounting”, then actions for “receivable” using the app's actionService.
 Inspect the aged receivables report with topolo_get_action. Use
-topolo_list_resources for its active workspace. Validate the input with
-topolo_validate_action, then use topolo_read_action with resourceType and
-resourceId for an automatic read. Avoid workspace provisioning and delegation.
+topolo_list_resources before reading balances. If several workspaces could
+match, STOP and ask which one to use before validation or any report read.
+Never read each workspace to decide. For one clear active workspace, validate
+the input with topolo_validate_action, then use topolo_read_action with
+resourceType and resourceId for an automatic read. If denied, report the
+limitation. Avoid workspace provisioning and delegation.
 Name the organisation and report date. Show each customer’s balance and
 overdue portion by currency, respecting minor units. Keep currencies separate.
 Only a complete empty report supports saying no open invoices were found.
+Limit that conclusion to this report, date and workspace.

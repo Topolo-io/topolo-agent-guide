@@ -10,6 +10,7 @@ for (const file of [snippet, guide]) {
   const example = file.slice(file.indexOf('For a business question'));
   assert.match(example,/Who owes us money\?[\s\S]+topolo_whoami[\s\S]+receivable[\s\S]+topolo_get_action[\s\S]+topolo_list_resources[\s\S]+topolo_validate_action[\s\S]+topolo_read_action/);
   assert.match(example,/minor units/);
+  assert.match(example,/ask which one to use before validation or any report read/);
   assert.match(example,/complete empty report/);
 }
 assert.doesNotMatch(guide+snippet+readme,/\/Users\/|org_topolo_platform|topolo-platform setup|ash@topolo/);
