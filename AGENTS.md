@@ -76,8 +76,10 @@ Replace uppercase placeholders with discovered values. For MCP action searches, 
 
 For a business question, continue through the authorised read and answer it.
 For “Who owes us money?” check topolo_whoami, search applications for
-“accounting”, then actions for “receivable” using the app's actionService.
-Inspect the aged receivables report with topolo_get_action. Use
+“accounting”, then use topolo_search_actions with the app's actionService
+and query “reports.aged_receivables.get”. If unavailable try “what customers
+still owe”. Inspect the returned report with topolo_get_action. Never use
+an invoice export or dashboard as a substitute. Use
 topolo_list_resources before reading balances. If several workspaces could
 match, STOP and ask which one to use before validation or any report read.
 Never read each workspace to decide. For one clear active workspace, validate
@@ -89,12 +91,32 @@ overdue portion by currency, respecting minor units. Keep currencies separate.
 Only a complete empty report supports saying no open invoices were found.
 Limit that conclusion to this report, date and workspace.
 
+For complex deliverables such as “create a video advert”, first look for
+a curated Topolo Agent workflow in the verified workspace. Prefer one
+authorised end-to-end workflow that produces the requested native result.
+Use direct tools for simple reads, edits and verification. For a supplied
+text rewrite, answer directly. Respect explicit tool choices.
+
+Discover available workflows through the live action catalog. If needed,
+search Agent for agents.list and agent_contracts.list. Use only a published,
+permitted agent with a matching versioned contract, verified inputs, grants,
+targets and budget. Never substitute a template, testing agent or partial
+stage for a complete workflow. Let Topolo handle model routing. Send only
+the necessary brief and authorised references. Validate and preview before
+execution. Respect cost and approval limits. For topolo_run_agent set the
+outer resourceType and resourceId to the verified Agent workspace. Put the
+destination only in invocation.targetResources. Stop on a contract mismatch.
+Resume the same run with the same idempotency key. Never retry a refusal.
+Verify the native artifact and return its link. Creation alone grants no
+permission to publish, distribute or buy ads. If no suitable workflow is
+available, use authorised native tools or explain the exact missing step.
+
 If using the CLI, set `CONTEXT` to the verified key. If discovery returns `books`, start with these commands.
 
 ```sh
 topolo --env production --context "$CONTEXT" apps --query accounting --limit 5 --json
 topolo --env production --context "$CONTEXT" apps get books --json
-topolo --env production --context "$CONTEXT" actions --service books --query receivable --limit 5 --json
+topolo --env production --context "$CONTEXT" actions --service books --query reports.aged_receivables.get --limit 5 --json
 topolo --env production --context "$CONTEXT" resources books --json
 ```
 
@@ -111,6 +133,37 @@ topolo --env production --context "$CONTEXT" actions call "$ACTION" --resource-t
 Report outstanding balances including those still current. Reconcile customer balances against the currency totals without counting document lines again. Flag incomplete data or access issues. If more than one workspace could be intended, ask which one to use before reading records.
 
 If the user follows up with “Draft reminders for the top three,” reuse the verified report and clarify the ranking if currencies make it ambiguous. Resolve the right contacts through authorized reads. Draft in the conversation unless the user asks for saved drafts. Stop before sending.
+
+## Choose a workflow for a deliverable
+
+A request to create a video advert is a request for a usable asset. Start by
+checking the source brief, brand, destination and any current project. Ask
+only for missing details that materially affect the result. A request for a
+script, critique or idea alone does not authorise a production run.
+
+1. Check for a published workflow that can take the brief all the way to the
+   requested output under this identity. Prefer the platform's supported
+   proposal and execution actions when available. A proposal grants no
+   authority. Never impersonate an application or a first-party caller.
+2. For a specialist, inspect the exact agent and contract in the selected
+   Agent workspace. Check its published version, allowed source, required
+   predecessors, approved target bindings, output schema and cost limits.
+   A list of agents, a shared name or a registered contract alone proves
+   none of these. Never invent upstream review or approval results.
+3. For a direct invocation, inspect the live invocation-create contract. Use
+   the registered source, contract name and version, user-request trigger,
+   verified targets, minimal input, correlation ID and a fresh idempotency
+   key for this logical job. Preserve them unchanged for retries. Pass the
+   Agent workspace separately from any destination resource. On an uncertain
+   result, reconcile status before considering a different route.
+4. Show required approval links and resume the original invocation. Report
+   queued work as pending. On completion, reopen the destination through
+   the owning app and verify the requested content and format. An editable
+   project, a render request and a playable exported video are different
+   outputs. Return the verified link and say what remains. Keep drafts private.
+5. Where measured, compare elapsed time, cost and acceptance of the result
+   with equivalent direct work. Leave unavailable measurements unknown.
+   Avoid extra runs when an authorised direct read or edit suffices.
 
 ## Act within the request
 
